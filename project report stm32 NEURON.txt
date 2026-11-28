@@ -1,0 +1,121 @@
+
+# PROJECT REPORT
+
+## Brain-Inspired Adaptive Neuromorphic Computing System
+
+### Seven-Neuron Spiking Neural Network Using STM32 Nucleo-C031C6
+
+## 1. Introduction
+
+Neuromorphic Computing is an approach inspired by biological neural systems.
+
+This project implements a seven-neuron Spiking Neural Network on the STM32 Nucleo-C031C6 microcontroller.
+
+The system demonstrates LIF neuron processing, spike propagation, pattern recognition and STDP-based synaptic weight adaptation.
+
+## 2. Problem Statement
+
+Conventional embedded systems generally use predefined conditions for decision-making.
+
+This project explores brain-inspired signal processing using artificial neurons and synaptic connections on a low-cost microcontroller.
+
+## 3. Objectives
+
+- Implement artificial LIF neurons.
+- Develop a seven-neuron SNN.
+- Implement spike propagation.
+- Demonstrate STDP-based weight updates.
+- Classify LOW, MEDIUM and HIGH inputs.
+- Monitor system activity through Serial Monitor.
+
+## 4. System Architecture
+
+| Neuron | Function |
+|---|---|
+| N1 | Input Neuron |
+| N2 | LOW Feature Detector |
+| N3 | MEDIUM Feature Detector |
+| N4 | HIGH Feature Detector |
+| N5 | LOW Output |
+| N6 | MEDIUM Output |
+| N7 | HIGH Output |
+
+## 5. LIF Neuron Model
+
+The Leaky Integrate-and-Fire model simulates the behavior of an artificial neuron.
+
+The neuron integrates input current into its membrane potential.
+
+When the membrane potential reaches the threshold, a spike is generated and the potential resets.
+
+Equation:
+
+τm × dV/dt = -V + I
+
+## 6. STDP Learning
+
+Spike-Timing-Dependent Plasticity modifies synaptic weights based on the timing difference between pre-synaptic and post-synaptic spikes.
+
+Observed weight changes:
+
+- N2 to N5: 3.00000 to 3.02272
+- N3 to N6: 3.00000 to 2.99597
+- N4 to N7: 3.00000 to 2.91984
+
+## 7. Input Classification
+
+| ADC Range | Pattern |
+|---|---|
+| 0-1364 | LOW |
+| 1365-2729 | MEDIUM |
+| 2730-4095 | HIGH |
+
+The demonstrated prototype uses fixed ADC ranges to select feature pathways.
+
+## 8. Hardware Requirements
+
+- STM32 Nucleo-C031C6
+- Potentiometer
+- USB Cable
+
+## 9. Software Requirements
+
+- Wokwi Simulator
+- Arduino Framework
+- Serial Monitor
+
+## 10. Circuit Connections
+
+Potentiometer VCC -> 3V3
+
+Potentiometer GND -> GND
+
+Potentiometer SIG -> A0 / PA0
+
+## 11. Results
+
+The supplied simulation output demonstrated correct LOW, MEDIUM and HIGH classifications across ten reported test points.
+
+Neuron spike generation and synaptic weight updates were also observed.
+
+## 12. Applications
+
+- Neuromorphic Computing
+- Edge AI
+- Robotics
+- Intelligent Embedded Systems
+
+## 13. Limitations
+
+The current prototype uses fixed ADC ranges for pathway selection. Autonomous classification based only on learned weights has not yet been demonstrated.
+
+## 14. Future Enhancements
+
+- Weight-driven adaptive classification
+- Multiple sensor inputs
+- Physical hardware implementation
+- Accuracy and learning evaluation
+
+## 15. Conclusion
+
+The project demonstrates a seven-neuron brain-inspired SNN prototype on STM32 Nucleo-C031C6, including LIF neuron dynamics, spike propagation, pattern classification and STDP-style synaptic weight adaptation.
